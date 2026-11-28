@@ -81,6 +81,17 @@ a { color: inherit; }
 .cats span:nth-child(even) { transform: rotate(2deg); background: var(--green); color: #fff; }
 .hint { font: 700 14px var(--sans); color: var(--red); }
 
+.infobar { display: grid; grid-template-columns: 1.6fr 1fr auto auto; gap: 14px; align-items: center; background: var(--ink); color: #fff; padding: 12px 26px; }
+.infobar span { display: block; font: 400 12px var(--sten); letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); }
+.infobar b { font-size: 16px; }
+.ib { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border: 2px solid var(--yellow); color: var(--yellow); text-decoration: none; font: 400 15px var(--mast); white-space: nowrap; }
+.ib.call { background: var(--yellow); color: var(--ink); }
+.ib:hover { background: #fff; color: var(--ink); border-color: #fff; }
+.instore { border: 3px solid var(--ink); background: #fff; padding: 12px 14px; }
+.instore b { font: 400 18px var(--sten); color: var(--red); }
+.instore ul { margin: 6px 0 0; padding-left: 18px; font-size: 15.5px; line-height: 1.45; }
+@media (max-width: 860px) { .infobar { grid-template-columns: 1fr 1fr; padding: 12px 14px; } }
+@media (max-width: 440px) { .infobar { grid-template-columns: 1fr; } }
 /* page 2: box deals */
 .band { background: var(--red); color: #fff; padding: 16px 26px; display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; border-bottom: 6px solid var(--yellow); }
 .band h2 { margin: 0; font: 400 clamp(30px, 5vw, 56px)/1 var(--mast); }
@@ -165,13 +176,19 @@ a { color: inherit; }
         <h1>AFRICA SUPERMARKET</h1>
         <div class="sub">Fresh halal meats · fish &amp; meat by the box · groceries from many countries</div>
       </div>
+      <div class="infobar">
+        <div><span>Address</span><b>3639 E Livingston Ave, Columbus, OH 43227</b></div>
+        <div><span>Call</span><b>614-237-7988</b></div>
+        <a class="ib call" href="tel:+16142377988">☎ Call the store</a>
+        <a class="ib" href="https://www.google.com/maps/dir/?api=1&amp;destination=3639+E+Livingston+Ave+Columbus+OH+43227" target="_blank" rel="noopener">➜ Directions</a>
+      </div>
       <div class="front">
         <div class="photo main"><img src="img/mural2.jpg" alt="The painted produce and meat mural on the wall at Africa Supermarket">
           <div class="burst red"><span>FRESH HALAL MEATS</span></div></div>
         <div class="side">
           <div class="photo"><img src="img/storefront.jpg" alt="Africa Supermarket storefront on East Livingston Avenue" loading="lazy"></div>
           <div class="rating"><b>4.4 ★</b><small>from 349 Google reviews</small></div>
-          <div class="cats"><span>Goat</span><span>Beef</span><span>Lamb</span><span>Fish</span><span>Chicken</span></div>
+          <div class="instore"><b>IN STORE</b><ul><li>Fresh halal goat, beef, lamb &amp; chicken</li><li>Fish and meat by the box</li><li>African groceries from many countries</li><li>Ginger drink &amp; fresh mango juice</li><li>Ria Money Transfer counter</li></ul></div>
           <button class="hint" data-go="1" style="border:0;background:none;padding:0;cursor:pointer;text-align:left">Turn the page for this week's box deals →</button><div style="font-size:13px;color:var(--mute)">Use the tabs, swipe, or the corner of the page.</div>
         </div>
       </div>
