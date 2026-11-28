@@ -5,296 +5,254 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Africa Supermarket | Fresh Halal Meats, Fish Boxes &amp; African Groceries · Columbus, OH</title>
-<meta name="description" content="Africa Supermarket, 3639 E Livingston Ave, Columbus OH 43227. Fresh halal meats, fish and meat boxes, African groceries from many countries, ginger drink and mango juice. Call 614-237-7988 for availability.">
+<meta name="description" content="Africa Supermarket, 3639 E Livingston Ave, Columbus OH 43227. Fresh halal meats, fish and meat by the box, African groceries from many countries, ginger drink and mango juice. Call 614-237-7988 for availability.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Saira+Stencil+One&family=Sen:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Saira+Stencil+One&family=Sen:wght@400;700;800&display=swap">
 <style>
-/* Africa Supermarket: brand from THEIR logo + store: yellow sign "AFRICA SUPERMARKET", logo = Africa in green/yellow/red with
-   a woman carrying a basket, the yellow backlit meat-counter board "FRESH HALAL MEATS" with animal icons, freezer aisles,
-   and their TikTok box deals ("Call 614-237-7988 for availability"). Structure (new): the lit menu board is the hero;
-   box deals as stacked stencilled cartons on a pallet; a butcher-paper meat counter; house drinks; reviews; visit +
-   ask-about-a-box -> WhatsApp. Prices are from their own TikTok posts and labelled as such. Bungee + Saira Stencil + Sen. */
-:root { --yellow: #f6c614; --yellow-l: #ffe36a; --green: #1d7a38; --red: #d3212d; --ink: #121212; --kraft: #c89b62; --kraft-d: #a77a43;
-  --paper: #fffdf6; --mute: #5c5852; --sign: "Bungee", Impact, sans-serif; --stencil: "Saira Stencil One", "Courier New", monospace; --sans: "Sen", system-ui, sans-serif; }
+/* Africa Supermarket, v2 "THE WEEKLY FLYER" (Nov 28).
+   Architecture: a printed supermarket circular with 4 pages you TURN (3D flip; tabs, arrows, swipe, keyboard),
+   lying on a cardboard box. Navigation = index tabs on the sheet's edge. Deals = price starbursts with a per-item
+   "hold one for me" WhatsApp button (no form). Reviews = clip-out coupons. Ending = a back page with the address set huge
+   + fine print. Brand: their yellow halal board + green/red (Bungee / Saira Stencil / Sen). Prices = their own TikTok posts. */
+:root { --yellow: #f6c614; --green: #1d7a38; --red: #d3212d; --ink: #121212; --kraft: #c89b62; --paper: #fffdf6; --mute: #5c5852;
+  --mast: "Bungee", Impact, sans-serif; --sten: "Saira Stencil One", Impact, sans-serif; --sans: "Sen", system-ui, sans-serif; }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+html, body { overflow-x: clip; }
+body { margin: 0; min-height: 100vh; color: var(--ink); font: 400 16px/1.5 var(--sans); background-color: var(--kraft);
+  /* the cardboard box the flyer lies on: corrugation, a strip of packing tape and a printed stamp */
+  background-image:
+    linear-gradient(90deg, transparent 0 46%, rgba(255,240,200,.38) 46% 54%, transparent 54%),
+    repeating-linear-gradient(90deg, rgba(90,55,20,.07) 0 2px, transparent 2px 9px),
+    radial-gradient(circle at 20% 30%, rgba(255,230,190,.25), transparent 40%); }
+.stamp { position: fixed; z-index: 0; font: 400 clamp(40px, 8vw, 110px)/.9 var(--sten); color: rgba(90,50,15,.16); pointer-events: none; text-transform: uppercase; }
+.stamp.a { left: 2vw; top: 8vh; transform: rotate(-8deg); } .stamp.b { right: 2vw; bottom: 6vh; transform: rotate(6deg); text-align: right; }
 a { color: inherit; }
-.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
-h1, h2, h3 { font-family: var(--sign); font-weight: 400; letter-spacing: .01em; }
-.kick { font: 800 12px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--red); }
-.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; background: var(--red); color: #fff; text-decoration: none; font: 800 15.5px/1 var(--sans);
-  border: 0; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 0 #8e121b; }
-.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #8e121b; }
-.btn.green { background: var(--green); box-shadow: 0 4px 0 #0f4c22; }
-.btn.ink { background: var(--ink); box-shadow: 0 4px 0 #000; }
 
-nav.top { position: sticky; top: 0; z-index: 30; background: var(--ink); color: #fff; }
-nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 12px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.brand svg { width: 40px; height: 40px; }
-.brand b { font: 400 18px/1 var(--sign); color: var(--yellow); }
-.brand small { display: block; font: 800 10px/1 var(--sans); letter-spacing: .2em; color: #bbb; margin-top: 4px; }
-.links { display: flex; gap: 24px; font: 600 15px var(--sans); }
-.links a { text-decoration: none; color: #eee; } .links a:hover { color: var(--yellow); }
-.menu-btn { display: none; white-space: nowrap; background: var(--yellow); color: var(--ink); border: 0; border-radius: 10px; padding: 10px 14px; font: 800 14px var(--sans); cursor: pointer; }
-.drawer { display: none; }
+.stage { position: relative; z-index: 1; width: min(940px, 100% - 90px); margin: 34px auto 60px; perspective: 1800px; }
+.sheet { position: relative; background-color: var(--paper); box-shadow: 0 2px 0 #e9e2cc, 0 4px 0 #ddd5bc, 0 30px 50px -24px rgba(0,0,0,.6);
+  background-image: radial-gradient(rgba(0,0,0,.05) 1px, transparent 1.3px); background-size: 6px 6px; }
+.page { display: none; padding: 0 0 54px; transform-origin: left center; backface-visibility: hidden; }
+.page.on { display: block; }
+.page.out { display: block; animation: out .34s ease-in forwards; }
+.page.in { animation: in .38s ease-out; }
+@keyframes out { to { transform: rotateY(-88deg); opacity: .4; } }
+@keyframes in { from { transform: rotateY(70deg); opacity: .4; } }
 
-/* HERO: the backlit meat-counter board, on a white-tile wall */
-.hero { position: relative; overflow: hidden; padding: 56px 0 70px; background-color: #f2f2ef;
-  background-image: linear-gradient(#dcdcd8 1px, transparent 1px), linear-gradient(90deg, #dcdcd8 1px, transparent 1px); background-size: 52px 52px; }
-.board { position: relative; background: var(--yellow); border: 10px solid #2a2a2a; border-radius: 8px; padding: 34px 40px; overflow: hidden;
-  box-shadow: 0 0 0 4px #555, 0 30px 60px -20px rgba(0,0,0,.5), inset 0 0 80px rgba(255,255,255,.35); }
-.board::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% -20%, rgba(255,255,255,.7), transparent 60%); pointer-events: none; }
-.board .grid { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: center; }
-.logo { width: 190px; height: 190px; background: #fff; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 10px 24px -10px rgba(0,0,0,.5); }
-.logo svg { width: 150px; height: 150px; }
-.board h1 { margin: 0; font-size: clamp(38px, 6vw, 80px); line-height: .95; color: var(--red); text-shadow: 3px 3px 0 #fff; }
-.board h1 span { display: block; color: var(--green); }
-.board p { font-size: 19px; font-weight: 600; margin: 16px 0 22px; max-width: 32em; }
-.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
-.animals { position: relative; display: flex; gap: 26px; margin-top: 26px; padding-top: 18px; border-top: 3px dashed rgba(0,0,0,.35); flex-wrap: wrap; }
-.animals span { display: flex; align-items: center; gap: 8px; font: 800 14px var(--sans); letter-spacing: .1em; text-transform: uppercase; }
-.animals svg { width: 38px; height: 26px; }
-.halal { position: absolute; right: 26px; top: 22px; background: var(--red); color: #fff; font: 400 15px var(--sign); padding: 8px 14px; transform: rotate(4deg); box-shadow: 0 6px 14px -6px rgba(0,0,0,.5); }
-.strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
-.strip img { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; border: 4px solid #fff; box-shadow: 0 12px 20px -14px rgba(0,0,0,.6); }
+/* index tabs on the sheet edge */
+.tabs { position: absolute; right: -58px; top: 30px; display: flex; flex-direction: column; gap: 8px; z-index: 3; }
+.tabs button { width: 58px; min-height: 92px; border: 0; border-radius: 0 12px 12px 0; cursor: pointer; writing-mode: vertical-rl;
+  font: 400 13px var(--mast); letter-spacing: .06em; padding: 10px 0; color: var(--ink); box-shadow: 4px 6px 10px -6px rgba(0,0,0,.5); }
+.tabs button:nth-child(1) { background: var(--yellow); } .tabs button:nth-child(2) { background: var(--red); color: #fff; }
+.tabs button:nth-child(3) { background: var(--green); color: #fff; } .tabs button:nth-child(4) { background: #222; color: var(--yellow); }
+.tabs button[aria-selected="true"] { transform: translateX(-6px); width: 64px; }
+.curl { position: absolute; right: 0; bottom: 0; width: 120px; height: 54px; border: 0; cursor: pointer; z-index: 3; text-align: right; padding: 0 14px 10px 0;
+  background: linear-gradient(135deg, transparent 50%, #e6dcbf 50% 60%, #f3ecd6 60%); font: 700 13px var(--sans); color: var(--mute); }
+.curl:hover { color: var(--ink); }
+.pgno { position: absolute; left: 18px; bottom: 16px; font: 700 12px var(--sans); color: var(--mute); letter-spacing: .14em; z-index: 3; }
+.fine { position: absolute; left: 0; right: 0; bottom: 0; height: 54px; border-top: 2px solid var(--ink); display: flex; align-items: center; justify-content: center;
+  font-size: 11.5px; color: var(--mute); padding: 0 130px 0 80px; text-align: center; }
 
-/* BOX DEALS: cartons on a pallet in the stock room */
-.boxes { position: relative; padding: 90px 0; background-color: #3a3631;
-  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 2px, transparent 2px 6px), radial-gradient(ellipse at 50% 0%, rgba(255,230,160,.18), transparent 60%); color: #fff; }
-.boxes h2, .meat h2, .drinks h2, .voices h2, .visit h2 { margin: 12px 0 10px; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.05; }
-.boxes .kick { color: var(--yellow); }
-.boxes .lead { color: #d6d0c6; max-width: 36em; }
-.filter { display: flex; gap: 10px; flex-wrap: wrap; margin: 26px 0; }
-.filter button { background: transparent; border: 2px solid var(--yellow); color: var(--yellow); border-radius: 999px; padding: 8px 16px; font: 800 14px var(--sans); cursor: pointer; }
-.filter button.on { background: var(--yellow); color: var(--ink); }
-.pallet { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-bottom: 26px; position: relative; }
-.pallet::after { content: ""; position: absolute; left: -10px; right: -10px; bottom: 0; height: 18px; border-radius: 3px;
-  background: repeating-linear-gradient(90deg, #8b6a3e 0 70px, #5d4428 70px 84px); box-shadow: 0 10px 20px -8px #000; }
-.box { position: relative; background: var(--kraft); color: #2c1e10; padding: 20px 16px 16px; border-radius: 3px; min-height: 170px;
-  background-image: linear-gradient(90deg, transparent 46%, rgba(255,255,255,.35) 46% 54%, transparent 54%), repeating-linear-gradient(0deg, rgba(0,0,0,.04) 0 2px, transparent 2px 5px);
-  box-shadow: inset 0 -10px 0 rgba(0,0,0,.08), 0 14px 22px -14px #000; transition: transform .25s; }
-.box:hover { transform: translateY(-4px); }
-.box.hide { display: none; }
-.box .lbl { font: 400 22px/1.05 var(--stencil); text-transform: uppercase; letter-spacing: .02em; }
-.box .sub { font: 600 13.5px var(--sans); margin-top: 6px; color: #4a3520; }
-.box .price { position: absolute; right: 12px; bottom: 12px; background: var(--yellow); color: var(--ink); font: 400 18px var(--sign); padding: 4px 10px; transform: rotate(-4deg); }
-.box .up { position: absolute; left: 12px; bottom: 12px; font: 400 11px var(--stencil); color: #6b4b29; letter-spacing: .1em; }
-.note { margin-top: 18px; font-size: 14px; color: #bfb8ad; }
+/* page 1: front */
+.mast { background: var(--yellow); border-bottom: 6px solid var(--green); padding: 20px 26px 14px; position: relative; overflow: hidden; }
+.mast::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--red); }
+.mast h1 { margin: 0; font: 400 clamp(34px, 7vw, 82px)/.95 var(--mast); letter-spacing: -.01em; }
+.mast .issue { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; font: 800 13px var(--sans); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 8px; }
+.mast .sub { font: 400 clamp(15px, 2vw, 22px) var(--sten); color: var(--red); margin: 6px 0 10px; }
+.front { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; padding: 22px 26px 10px; }
+.photo { position: relative; border: 3px solid var(--ink); overflow: hidden; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.front .photo.main { min-height: 420px; }
+.burst { position: absolute; display: grid; place-items: center; text-align: center; width: 150px; height: 150px; padding: 22px; color: var(--ink);
+  background: var(--yellow); font: 400 17px/1.05 var(--mast); animation: spin 16s linear infinite;
+  clip-path: polygon(50% 0%,59% 12%,73% 5%,76% 20%,91% 18%,87% 33%,100% 40%,90% 51%,100% 62%,86% 68%,90% 83%,75% 81%,70% 95%,58% 87%,50% 100%,42% 87%,30% 95%,25% 81%,10% 83%,14% 68%,0% 62%,10% 51%,0% 40%,13% 33%,9% 18%,24% 20%,27% 5%,41% 12%); }
+.burst span { animation: spin 16s linear infinite reverse; display: block; }
+.burst.red { background: var(--red); color: #fff; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.front .burst { right: -14px; top: -14px; }
+.side { display: grid; gap: 14px; align-content: start; }
+.side .photo { height: 180px; }
+.rating { border: 3px solid var(--ink); padding: 12px 14px; background: #fff; }
+.rating b { font: 400 42px/1 var(--mast); color: var(--green); }
+.rating small { display: block; font-weight: 700; color: var(--mute); }
+.cats { display: flex; flex-wrap: wrap; gap: 8px; }
+.cats span { background: var(--ink); color: var(--yellow); font: 400 15px var(--sten); padding: 4px 12px; transform: rotate(-2deg); }
+.cats span:nth-child(even) { transform: rotate(2deg); background: var(--green); color: #fff; }
+.hint { font: 700 14px var(--sans); color: var(--red); }
 
-/* MEAT COUNTER: butcher paper + twine */
-.meat { position: relative; padding: 90px 0; background-color: #f4ede2;
-  background-image: repeating-linear-gradient(-30deg, rgba(160,120,80,.05) 0 2px, transparent 2px 7px); }
-.meat .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
-.meat blockquote { margin: 18px 0; font: 400 clamp(22px, 2.6vw, 32px)/1.25 var(--sign); color: var(--green); }
-.meat p { color: var(--mute); }
-.cuts { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 24px; }
-.cuts span { background: #fff; border: 2px dashed #d0b896; padding: 8px 14px; font: 800 14px var(--sans); }
-.meatpics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.meatpics img { width: 100%; height: 240px; object-fit: cover; border-radius: 6px; }
-.meatpics img:first-child { grid-column: 1 / -1; height: 260px; }
+/* page 2: box deals */
+.band { background: var(--red); color: #fff; padding: 16px 26px; display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; border-bottom: 6px solid var(--yellow); }
+.band h2 { margin: 0; font: 400 clamp(30px, 5vw, 56px)/1 var(--mast); }
+.band p { margin: 0; font-weight: 700; max-width: 26em; font-size: 14px; }
+.deals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 18px 26px 0; border: 2px solid var(--ink); }
+.deal { position: relative; border: 1px dashed #999; padding: 16px 14px 14px; min-height: 196px; display: flex; flex-direction: column; background: #fff; }
+.deal:nth-child(5n+1) { background: #fff8d6; }
+.deal h3 { margin: 0; font: 400 21px/1.05 var(--sten); max-width: calc(100% - 104px); }
+.deal .sz { font-size: 13.5px; color: var(--mute); margin-top: 4px; max-width: calc(100% - 104px); }
+.deal .burst.long { font-size: 13px; }
+.deal .burst { width: 96px; height: 96px; right: 8px; top: 8px; font-size: 18px; padding: 10px; animation-duration: 22s; }
+.deal .burst span { animation-duration: 22s; }
+.deal .burst.ask { background: var(--green); color: #fff; font-size: 14px; }
+.hold { margin-top: auto; align-self: flex-start; border: 0; cursor: pointer; background: var(--ink); color: var(--yellow); font: 400 13px var(--mast);
+  padding: 8px 12px; text-decoration: none; clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%); padding-right: 22px; }
+.hold:hover { background: var(--green); color: #fff; }
 
-/* DRINKS + extras: green with Africa-map watermark */
-.drinks { position: relative; overflow: hidden; padding: 90px 0; color: #fff; background-color: var(--green); }
-.drinks::before { content: ""; position: absolute; right: -60px; top: -40px; width: 520px; height: 560px; opacity: .1;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 110'%3E%3Cpath d='M28 4 L52 6 L60 14 L72 13 L84 30 L96 32 L84 50 L74 62 L72 78 L60 96 L50 104 L44 92 L42 74 L34 60 L22 56 L8 46 L4 32 L12 18 Z' fill='white'/%3E%3C/svg%3E") center / contain no-repeat; }
-.drinks .kick { color: var(--yellow-l); }
-.dgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; position: relative; }
-.d { background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.3); border-radius: 14px; padding: 22px; }
-.d h3 { margin: 6px 0 8px; font-size: 22px; color: var(--yellow-l); }
-.d p { margin: 0; color: #dff0e3; font-size: 15.5px; }
-.d .ic { font-size: 30px; }
+/* page 3: counter + coupons */
+.band.g { background: var(--green); border-bottom-color: var(--red); }
+.counter { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 22px 26px 0; }
+.counter .photo { height: 260px; }
+.quote { font: 400 clamp(24px, 3vw, 34px)/1.1 var(--mast); margin: 6px 0 10px; }
+.quote small { display: block; font: 700 12px var(--sans); letter-spacing: .16em; color: var(--mute); margin-top: 8px; }
+.ads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 18px 26px 0; }
+.ad { border: 3px solid var(--ink); padding: 14px; background: #fff; }
+.ad b { display: block; font: 400 22px var(--sten); color: var(--red); }
+.coupons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 22px 26px 0; }
+.coupon { position: relative; border: 2.5px dashed var(--ink); padding: 18px 16px 14px; background: #fffbe8; font-size: 15px; }
+.coupon::before { content: "✂"; position: absolute; top: -15px; left: 14px; background: var(--paper); font-size: 18px; padding: 0 4px; }
+.coupon small { display: block; margin-top: 10px; font: 400 13px var(--sten); color: var(--green); }
 
-/* VOICES */
-.voices { padding: 90px 0; background: var(--paper);
-  background-image: radial-gradient(circle, rgba(211,33,45,.08) 1.5px, transparent 2px); background-size: 26px 26px; }
-.vgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
-.v { background: #fff; border-radius: 14px; padding: 22px; border-top: 6px solid var(--yellow); box-shadow: 0 16px 30px -24px rgba(0,0,0,.5); }
-.v:nth-child(2) { border-top-color: var(--green); } .v:nth-child(3) { border-top-color: var(--red); }
-.v p { margin: 0 0 12px; }
-.v b { font: 800 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+/* page 4: back page */
+.back { padding: 30px 26px 10px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 26px; align-items: center; }
+.addr { font: 400 clamp(40px, 6.6vw, 84px)/.9 var(--mast); overflow-wrap: anywhere; margin: 0; letter-spacing: -.02em; }
+.addr span { color: var(--red); display: block; }
+.city { font: 400 clamp(18px, 2.6vw, 28px) var(--sten); margin-top: 10px; }
+.acts { display: grid; gap: 12px; }
+.act { min-width: 0; overflow-wrap: anywhere; display: flex; align-items: center; gap: 14px; text-decoration: none; border: 3px solid var(--ink); padding: 12px 14px; background: #fff; font-weight: 800; }
+.act i { font-style: normal; display: grid; place-items: center; width: 46px; height: 46px; flex: none; background: var(--yellow); font-size: 20px;
+  clip-path: polygon(50% 0%,61% 18%,82% 12%,80% 34%,100% 45%,84% 60%,92% 82%,70% 82%,58% 100%,45% 86%,24% 96%,22% 74%,0% 66%,14% 50%,4% 30%,26% 26%,30% 4%); }
+.act:hover { background: var(--yellow); }
+.act small { display: block; font-weight: 400; color: var(--mute); }
+.storefront { grid-column: 1 / -1; height: 220px; }
 
-/* VISIT */
-.visit { padding: 90px 0; background-color: var(--ink); color: #fff;
-  background-image: linear-gradient(90deg, var(--green) 0 33.3%, var(--yellow) 33.3% 66.6%, var(--red) 66.6%); background-size: 100% 8px; background-repeat: no-repeat; }
-.visit .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
-.visit .kick { color: var(--yellow); }
-.visit dl { display: grid; gap: 14px; margin: 20px 0 22px; }
-.visit dt { font: 800 12px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--yellow); }
-.visit dd { margin: 4px 0 0; color: #ddd; }
-.visit dd a { text-decoration: none; border-bottom: 2px solid var(--yellow); }
-.visit iframe { width: 100%; height: 220px; border: 0; border-radius: 12px; display: block; }
-form.ask { background: var(--yellow); color: var(--ink); border-radius: 16px; padding: 26px; display: grid; gap: 12px; box-shadow: 0 24px 40px -24px #000; }
-form.ask h3 { margin: 0; font-size: 26px; }
-form.ask label { display: grid; gap: 6px; font: 800 12px var(--sans); letter-spacing: .16em; text-transform: uppercase; }
-form.ask select, form.ask input { font: 400 16.5px var(--sans); padding: 12px 14px; border-radius: 10px; border: 2px solid #c9a20b; background: #fff8d6; color: var(--ink); width: 100%; }
-form.ask .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-footer { background: #000; color: #aaa; padding: 28px 0; font-size: 14.5px; }
-footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-
-@media (max-width: 900px) {
-  .links, nav.top .btn { display: none; } .menu-btn { display: inline-block; }
-  .drawer.open { display: grid; position: fixed; inset: 66px 0 auto 0; z-index: 29; background: var(--ink); padding: 8px 20px 18px; }
-  .drawer a { text-decoration: none; color: #fff; padding: 12px 0; border-bottom: 1px solid #333; font: 400 18px var(--sign); }
-  .board { padding: 26px 20px; } .board .grid { grid-template-columns: 1fr; gap: 18px; } .logo { width: 130px; height: 130px; } .logo svg { width: 104px; height: 104px; }
-  .halal { position: static; display: inline-block; margin-bottom: 10px; }
-  .strip { grid-template-columns: 1fr 1fr; } .strip img { height: 120px; }
-  .pallet { grid-template-columns: 1fr 1fr; }
-  .meat .grid, .visit .grid { grid-template-columns: 1fr; gap: 30px; }
-  .dgrid, .vgrid { grid-template-columns: 1fr; }
+@media (max-width: 860px) {
+  .stage { width: calc(100% - 24px); margin-top: 70px; }
+  .tabs { right: auto; left: 0; top: -46px; flex-direction: row; gap: 4px; }
+  .tabs button { writing-mode: horizontal-tb; min-height: 0; width: auto; height: 46px; padding: 0 12px; border-radius: 10px 10px 0 0; font-size: 11px; }
+  .tabs button[aria-selected="true"] { transform: translateY(-4px); width: auto; }
+  .front, .counter, .back { grid-template-columns: 1fr; }
+  .front .photo.main { min-height: 300px; }
+  .deals { grid-template-columns: 1fr 1fr; margin: 14px 12px 0; }
+  .ads, .coupons { grid-template-columns: 1fr; }
+  .front, .counter, .ads, .coupons, .back { padding-left: 14px; padding-right: 14px; }
+  .mast, .band { padding-left: 14px; padding-right: 14px; }
+  .fine { padding: 0 120px 0 60px; font-size: 10.5px; }
+  .stamp { display: none; }
 }
-@media (max-width: 480px) { .pallet { grid-template-columns: 1fr; } form.ask .two { grid-template-columns: 1fr; } }
+@media (max-width: 440px) { .deals { grid-template-columns: 1fr; } .deal { min-height: 150px; } .front .burst { width: 120px; height: 120px; font-size: 14px; right: -6px; top: -6px; } .fine { display: none; } }
+@media (prefers-reduced-motion: reduce) { .burst, .burst span { animation: none; } .page.out, .page.in { animation: none; } }
 </style>
 <style>body{margin:0}</style>
 </head>
 <body>
 
-<nav class="top"><div class="wrap">
-  <a class="brand" href="#top"><svg viewBox="0 0 100 110" aria-hidden="true"><defs><clipPath id="af"><path d="M28 4 L52 6 L60 14 L72 13 L84 30 L96 32 L84 50 L74 62 L72 78 L60 96 L50 104 L44 92 L42 74 L34 60 L22 56 L8 46 L4 32 L12 18 Z"/></clipPath></defs>
-    <g clip-path="url(#af)"><rect width="100" height="38" fill="#1d7a38"/><rect y="38" width="100" height="34" fill="#f6c614"/><rect y="72" width="100" height="40" fill="#d3212d"/></g></svg>
-    <span><b>AFRICA SUPERMARKET</b><small>3639 E Livingston Ave · Columbus</small></span></a>
-  <div class="links"><a href="#boxes">Box deals</a><a href="#meat">Halal meats</a><a href="#drinks">In store</a><a href="#visit">Visit</a></div>
-  <a class="btn" href="tel:+16142377988">Call 614-237-7988</a>
-  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer">☰ Menu</button>
-</div></nav>
-<div class="drawer" id="drawer"><a href="#boxes">Box deals</a><a href="#meat">Halal meats</a><a href="#drinks">In store</a><a href="#visit">Visit</a></div>
+<div class="stamp a" aria-hidden="true">↑ This side up</div>
+<div class="stamp b" aria-hidden="true">Keep frozen</div>
 
-<header class="hero" id="top"><div class="wrap">
-  <div class="board" id="board">
-    <span class="halal">Fresh halal meats</span>
-    <div class="grid">
-      <div class="logo" aria-hidden="true"><svg viewBox="0 0 100 110"><g clip-path="url(#af)"><rect width="100" height="38" fill="#1d7a38"/><rect y="38" width="100" height="34" fill="#f6c614"/><rect y="72" width="100" height="40" fill="#d3212d"/></g></svg></div>
-      <div>
-        <h1>#1 Africa <span>Supermarket</span></h1>
-        <p>Fresh halal meats, fish and meat by the box, and African groceries from many countries, on East Livingston Avenue.</p>
-        <div class="ctas"><a class="btn" href="#boxes">See box deals →</a><a class="btn green" href="tel:+16142377988">Call for availability</a></div>
+<div class="stage">
+  <div class="tabs" role="tablist" aria-label="Flyer pages">
+    <button role="tab" aria-selected="true" data-p="0">Front</button>
+    <button role="tab" aria-selected="false" data-p="1">Box deals</button>
+    <button role="tab" aria-selected="false" data-p="2">Counter</button>
+    <button role="tab" aria-selected="false" data-p="3">Find us</button>
+  </div>
+  <div class="sheet" id="sheet">
+
+    <section class="page on" aria-label="Front page">
+      <div class="mast">
+        <div class="issue"><span>Weekly flyer</span><span id="week">3639 E Livingston Ave</span></div>
+        <h1>AFRICA SUPERMARKET</h1>
+        <div class="sub">Fresh halal meats · fish &amp; meat by the box · groceries from many countries</div>
       </div>
-    </div>
-    <div class="animals" aria-label="Fresh lamb, beef and goat">
-      <span><svg viewBox="0 0 60 40"><path d="M8 18 q6-12 20-10 q14-6 22 6 l6 2 -4 6 h-6 l-2 14 h-5 l-1-10 h-16 l-2 10 h-5 l-2-14 q-6-2-5-10z" fill="#121212"/></svg>Goat</span>
-      <span><svg viewBox="0 0 60 40"><path d="M6 14 h40 l6-6 4 4 -2 8 h-6 l-2 18 h-6 l-2-12 h-20 l-2 12 h-6 l-2-18 q-4-2-2-6z" fill="#121212"/></svg>Beef</span>
-      <span><svg viewBox="0 0 60 40"><circle cx="14" cy="16" r="7" fill="#121212"/><circle cx="24" cy="12" r="8" fill="#121212"/><circle cx="35" cy="13" r="8" fill="#121212"/><circle cx="44" cy="17" r="7" fill="#121212"/><path d="M48 14 l8-2 2 6 -6 4z M14 22 v14 h4 v-12 M40 22 v14 h4 v-12" fill="#121212"/></svg>Lamb</span>
-      <span><svg viewBox="0 0 60 40"><path d="M4 20 q14-14 34-6 l12-8 -2 14 2 14 -12-8 q-20 8-34-6z" fill="#121212"/><circle cx="14" cy="18" r="2" fill="#f6c614"/></svg>Fish</span>
-    </div>
-  </div>
-  <div class="strip">
-    <img src="img/storefront.jpg" alt="Africa Supermarket storefront on East Livingston Avenue">
-    <img src="img/meatboard.jpg" alt="The Fresh Halal Meats counter board">
-    <img src="img/freezers.jpg" alt="Freezer aisle at Africa Supermarket">
-    <img src="img/aisle.jpg" alt="Shelves of African groceries">
-  </div>
-</div></header>
+      <div class="front">
+        <div class="photo main"><img src="img/meatboard.jpg" alt="The Fresh Halal Meats board at Africa Supermarket">
+          <div class="burst red"><span>FRESH HALAL MEATS</span></div></div>
+        <div class="side">
+          <div class="photo"><img src="img/storefront.jpg" alt="Africa Supermarket storefront on East Livingston Avenue" loading="lazy"></div>
+          <div class="rating"><b>4.4 ★</b><small>from 349 Google reviews</small></div>
+          <div class="cats"><span>Goat</span><span>Beef</span><span>Lamb</span><span>Fish</span><span>Chicken</span></div>
+          <div class="hint">Turn the page for this week's box deals →</div>
+        </div>
+      </div>
+    </section>
 
-<section class="boxes" id="boxes"><div class="wrap">
-  <div class="kick">Box deals</div>
-  <h2>Buy by the box</h2>
-  <p class="lead">Recent deals from our TikTok. Prices can change, so call 614-237-7988 for availability.</p>
-  <div class="filter" id="filter"><button class="on" data-f="all">All</button><button data-f="fish">Fish</button><button data-f="meat">Meat</button><button data-f="pantry">Produce &amp; pantry</button></div>
-  <div class="pallet" id="pallet">
-    <div class="box" data-c="fish"><div class="lbl">Croaker fish</div><div class="sub">10 lb box</div><span class="up">↑ this side up</span><span class="price">$45</span></div>
-    <div class="box" data-c="fish"><div class="lbl">Mackerel</div><div class="sub">22 lb box</div><span class="up">↑ keep frozen</span><span class="price">$55</span></div>
-    <div class="box" data-c="fish"><div class="lbl">Tilapia</div><div class="sub">Professionally cut</div><span class="up">↑ keep frozen</span><span class="price">$95</span></div>
-    <div class="box" data-c="fish"><div class="lbl">Salted codfish</div><div class="sub">Makayabu, by the box</div><span class="up">↑ ask price</span></div>
-    <div class="box" data-c="meat"><div class="lbl">Turkey tail</div><div class="sub">Box</div><span class="up">↑ keep frozen</span><span class="price">$65</span></div>
-    <div class="box" data-c="meat"><div class="lbl">Cow feet</div><div class="sub">When you buy the box</div><span class="up">↑ per lb</span><span class="price">$2.99/lb</span></div>
-    <div class="box" data-c="meat"><div class="lbl">Hard chicken</div><div class="sub">Box</div><span class="up">↑ keep frozen</span><span class="price">$55</span></div>
-    <div class="box" data-c="pantry"><div class="lbl">Fresh okra</div><div class="sub">Full box only</div><span class="up">↑ fresh</span><span class="price">$40</span></div>
-    <div class="box" data-c="pantry"><div class="lbl">Pondu Mama Nyota</div><div class="sub">Box of 20</div><span class="up">↑ frozen</span><span class="price">$120</span></div>
-    <div class="box" data-c="pantry"><div class="lbl">Placali</div><div class="sub">Box of 20</div><span class="up">↑ frozen</span><span class="price">$100</span></div>
-    <div class="box" data-c="pantry"><div class="lbl">Aicha pepper sauce</div><div class="sub">Sold exclusively here</div><span class="up">↑ spicy</span></div>
-    <div class="box" data-c="fish"><div class="lbl">Barracuda</div><div class="sub">Available now</div><span class="up">↑ ask price</span></div>
-  </div>
-  <p class="note">From @africasupermarket on TikTok. Follow for new deals: <a href="https://www.tiktok.com/@africasupermarket" target="_blank" rel="noopener" style="color:var(--yellow)">tiktok.com/@africasupermarket</a></p>
-</div></section>
+    <section class="page" aria-label="Box deals">
+      <div class="band"><h2>BOX DEALS</h2><p>Recent deals from our TikTok. Prices can change, so tap "hold one" and we'll confirm on WhatsApp.</p></div>
+      <div class="deals" id="deals"></div>
+    </section>
 
-<section class="meat" id="meat"><div class="wrap grid">
-  <div>
-    <div class="kick">The meat counter</div>
-    <h2>Fresh halal meats</h2>
-    <blockquote>"Fresh lamb, beef, goat available all day everyday!"</blockquote>
-    <p>Meat, fish and chicken at the counter. One recent review sums it up: "Best selection of meats and friendly staff".</p>
-    <div class="cuts"><span>Goat</span><span>Lamb</span><span>Beef</span><span>Chicken</span><span>Fish</span></div>
-    <a class="btn wa" data-o="the meat counter">Ask the meat counter →</a>
-  </div>
-  <div class="meatpics"><img src="img/meat.jpg" alt="Fresh meats in the chiller" loading="lazy"><img src="img/fish.jpg" alt="Whole fish" loading="lazy"><img src="img/freezers2.jpg" alt="Freezers full of frozen foods" loading="lazy"></div>
-</div></section>
+    <section class="page" aria-label="Meat counter and more">
+      <div class="band g"><h2>THE COUNTER</h2><p>Meat, fish and chicken at the counter.</p></div>
+      <div class="counter">
+        <div><div class="quote">"Fresh lamb, beef, goat available all day everyday!"<small>FROM OUR TIKTOK</small></div>
+          <div class="photo" style="height:200px"><img src="img/fish.jpg" alt="Whole fish at the counter" loading="lazy"></div></div>
+        <div class="photo"><img src="img/meat.jpg" alt="Fresh meats in the chiller" loading="lazy"></div>
+      </div>
+      <div class="ads">
+        <div class="ad"><b>Ginger drink</b>Sold by the gallon. One regular buys a gallon at least twice a month.</div>
+        <div class="ad"><b>Mango juice</b>"Their fresh mango juice is great too," says a Google review.</div>
+        <div class="ad"><b>Ria Money Transfer</b>Send money home from the Ria counter inside the store.</div>
+      </div>
+      <div class="coupons">
+        <div class="coupon">"Best selection of meats and friendly staff"<small>GOOGLE REVIEW · CLIP &amp; KEEP</small></div>
+        <div class="coupon">"I loved it. You will find a rich variety of African food and groceries from a lot of countries. I would definitely recommend it!"<small>GOOGLE REVIEW · CLIP &amp; KEEP</small></div>
+        <div class="coupon">"I love the store . The staff their are very helpful and respectful. I purchase a gallon of their ginger drink at least twice a month."<small>GOOGLE REVIEW · CLIP &amp; KEEP</small></div>
+      </div>
+    </section>
 
-<section class="drinks" id="drinks"><div class="wrap">
-  <div class="kick">Also in store</div>
-  <h2>A rich variety from many countries</h2>
-  <div class="dgrid">
-    <div class="d"><div class="ic">🫚</div><h3>Ginger drink</h3><p>Sold by the gallon. One regular says it's all natural and buys a gallon at least twice a month.</p></div>
-    <div class="d"><div class="ic">🥭</div><h3>Fresh mango juice</h3><p>"Their fresh mango juice is great too," says a Google review.</p></div>
-    <div class="d"><div class="ic">💸</div><h3>Ria Money Transfer</h3><p>Send money home from the Ria counter inside the store.</p></div>
-  </div>
-</div></section>
+    <section class="page" aria-label="Find us">
+      <div class="back">
+        <div><p class="addr">3639 E <span>LIVINGSTON</span> AVE</p><div class="city">Columbus, Ohio 43227</div></div>
+        <div class="acts">
+          <a class="act" href="tel:+16142377988"><i>☎</i><span>614-237-7988<small>Call for availability</small></span></a>
+          <a class="act" href="https://www.google.com/maps/dir/?api=1&amp;destination=3639+E+Livingston+Ave+Columbus+OH+43227" target="_blank" rel="noopener"><i>➜</i><span>Get directions<small>Opens Google Maps</small></span></a>
+          <a class="act" href="mailto:africasupermarket@hotmail.com"><i>✉</i><span>Email us<small>africasupermarket@hotmail.com</small></span></a>
+          <a class="act" href="https://www.tiktok.com/@africasupermarket" target="_blank" rel="noopener"><i>♪</i><span>@africasupermarket<small>New deals on TikTok</small></span></a>
+        </div>
+        <div class="photo storefront"><img src="img/aisle.jpg" alt="An aisle of African groceries inside the store" loading="lazy"></div>
+      </div>
+    </section>
 
-<section class="voices"><div class="wrap">
-  <div class="kick">4.4 from 349 Google reviews</div>
-  <h2>What shoppers say</h2>
-  <div class="vgrid">
-    <div class="v"><p>"Best selection of meats and friendly staff"</p><b>Google review</b></div>
-    <div class="v"><p>"I loved it. You will find a rich variety of African food and groceries from a lot of countries. I would definitely recommend it!"</p><b>Google review</b></div>
-    <div class="v"><p>"I love the store . The staff their are very helpful and respectful. I purchase a gallon of their ginger drink at least twice a month."</p><b>Google review</b></div>
+    <span class="pgno" id="pgno">PAGE 1 / 4</span>
+    <div class="fine">Prices from recent @africasupermarket TikTok posts · may change · while stocks last · © Africa Supermarket</div>
+    <button class="curl" id="next" aria-label="Next page">next page ↷</button>
   </div>
-</div></section>
-
-<section class="visit" id="visit"><div class="wrap grid">
-  <div>
-    <div class="kick">Visit</div>
-    <h2>3639 E Livingston Ave</h2>
-    <dl>
-      <div><dt>Address</dt><dd>3639 E Livingston Ave, Columbus, OH 43227</dd></div>
-      <div><dt>Call / WhatsApp</dt><dd><a href="tel:+16142377988">614-237-7988</a></dd></div>
-      <div><dt>Email</dt><dd><a href="mailto:africasupermarket@hotmail.com">africasupermarket@hotmail.com</a></dd></div>
-      <div><dt>Follow</dt><dd><a href="https://www.tiktok.com/@africasupermarket" target="_blank" rel="noopener">TikTok @africasupermarket</a></dd></div>
-    </dl>
-    <iframe loading="lazy" title="Map: Africa Supermarket" src="https://www.google.com/maps?q=39.9450206,-82.8985887&z=16&output=embed"></iframe>
-  </div>
-  <form class="ask" id="ask">
-    <h3>Ask about a box</h3>
-    <label>What do you want?<select name="w"><option>Croaker fish box</option><option>Mackerel box</option><option>Tilapia box</option><option>Salted codfish box</option><option>Turkey tail box</option><option>Cow feet box</option><option>Hard chicken box</option><option>Okra box</option><option>Pondu / placali</option><option>Goat, lamb or beef</option><option>Something else</option></select></label>
-    <div class="two"><label>How many<input name="q" type="number" min="1" value="1"></label><label>When<select name="t"><option>Today</option><option>This week</option></select></label></div>
-    <label>Your name<input name="n" required></label>
-    <button class="btn" type="submit" style="justify-content:center">Check availability on WhatsApp →</button>
-  </form>
-</div></section>
-
-<footer><div class="wrap"><div>© Africa Supermarket · Columbus, OH</div><div>3639 E Livingston Ave · 614-237-7988</div></div></footer>
+</div>
 
 <script>
 (function () {
-  const WA = '16142377988', $ = id => document.getElementById(id);
-  const mb = $('menuBtn'), dr = $('drawer');
-  mb.addEventListener('click', () => { const o = dr.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
-  dr.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { dr.classList.remove('open'); mb.setAttribute('aria-expanded', false); }));
-  $('filter').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
-    $('filter').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-    document.querySelectorAll('.box').forEach(x => x.classList.toggle('hide', b.dataset.f !== 'all' && x.dataset.c !== b.dataset.f)); });
-  document.querySelectorAll('.wa').forEach(a => { a.href = `https://wa.me/${WA}?text=` + encodeURIComponent(`Hello Africa Supermarket, I'd like to ask about ${a.dataset.o}.`); a.target = '_blank'; a.rel = 'noopener'; });
-  $('ask').addEventListener('submit', e => {
-    e.preventDefault(); const f = e.target;
-    const t = `Hello Africa Supermarket! Is this available?\n${f.w.value} x ${f.q.value}\nWhen: ${f.t.value}\nName: ${f.n.value}`;
-    window.open(`https://wa.me/${WA}?text=` + encodeURIComponent(t), '_blank');
-  });
-})();
-</script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
-<script>
-(function () {
-  if (!window.gsap) return;
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-    // the board flickers on like a backlit sign, then the photo strip slides in
-    gsap.fromTo('#board', { filter: 'brightness(.45)' }, { filter: 'brightness(1)', duration: .12, repeat: 3, yoyo: true, delay: .2, onComplete: () => gsap.set('#board', { filter: 'none' }) });
-    gsap.from('.logo', { rotate: -180, scale: .5, duration: 1, ease: 'back.out(1.6)', delay: .5 });
-    gsap.from('.strip img', { y: 40, opacity: 0, duration: .6, stagger: .1, delay: .8 });
-    gsap.from('.box', { y: -80, opacity: 0, duration: .7, stagger: .06, ease: 'bounce.out', scrollTrigger: { trigger: '.pallet', start: 'top 80%', once: true } });
-    gsap.from('.meatpics img', { scale: .9, opacity: 0, duration: .6, stagger: .12, scrollTrigger: { trigger: '.meat', start: 'top 75%', once: true } });
-    gsap.from('.d, .v', { y: 30, opacity: 0, duration: .6, stagger: .1, scrollTrigger: { trigger: '.dgrid', start: 'top 85%', once: true } });
-  });
+  const WA = '16142377988';
+  const D = [ ['Croaker fish','10 lb box','$45'], ['Mackerel','22 lb box','$55'], ['Tilapia','Professionally cut','$95'], ['Salted codfish','Makayabu, by the box',''],
+    ['Turkey tail','Box','$65'], ['Cow feet','When you buy the box','$2.99/lb'], ['Hard chicken','Box','$55'], ['Fresh okra','Full box only','$40'],
+    ['Pondu Mama Nyota','Box of 20','$120'], ['Placali','Box of 20','$100'], ['Aicha pepper sauce','Sold exclusively here',''], ['Barracuda','Available now',''] ];
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  document.getElementById('deals').innerHTML = D.map(([n, s, p]) =>
+    `<div class="deal"><h3>${esc(n)}</h3><div class="sz">${esc(s)}</div>
+      <div class="burst ${p ? (p.length > 4 ? 'long' : '') : 'ask'}"><span>${p || 'ASK<br>PRICE'}</span></div>
+      <a class="hold" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(`Hello Africa Supermarket! Is the ${n} (${s}) available? Please hold one for me.`)}">Hold one for me</a></div>`).join('');
+  // week line on the masthead
+  const d = new Date(), m = new Date(d); m.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  document.getElementById('week').textContent = 'Week of ' + m.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' · 3639 E Livingston Ave';
+  // page turning
+  const pages = [...document.querySelectorAll('.page')], tabs = [...document.querySelectorAll('.tabs button')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0, busy = false;
+  function go(n) {
+    n = (n + pages.length) % pages.length; if (n === cur || busy) return;
+    const a = pages[cur], b = pages[n]; busy = true;
+    tabs.forEach((t, i) => t.setAttribute('aria-selected', i === n));
+    document.getElementById('pgno').textContent = `PAGE ${n + 1} / ${pages.length}`;
+    const swap = () => { a.classList.remove('on', 'out'); b.classList.add('on', 'in'); cur = n; busy = false;
+      setTimeout(() => b.classList.remove('in'), 400);
+      const top = document.querySelector('.stage').getBoundingClientRect().top; if (top < 0) scrollBy({ top: top - 70, behavior: reduce ? 'auto' : 'smooth' }); };
+    if (reduce) return swap();
+    a.classList.add('out'); setTimeout(swap, 330);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => go(+t.dataset.p)));
+  document.getElementById('next').addEventListener('click', () => go(cur + 1));
+  addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+  let x0 = null, y0 = null; const sh = document.getElementById('sheet');
+  sh.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  sh.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1)); x0 = null; }, { passive: true });
 })();
 </script>
 
