@@ -48,6 +48,8 @@ a { color: inherit; }
 .curl { position: absolute; right: 0; bottom: 0; width: 120px; height: 54px; border: 0; cursor: pointer; z-index: 3; text-align: right; padding: 0 14px 10px 0;
   background: linear-gradient(135deg, transparent 50%, #e6dcbf 50% 60%, #f3ecd6 60%); font: 700 13px var(--sans); color: var(--mute); }
 .curl:hover { color: var(--ink); }
+.prevp { position: absolute; left: 110px; bottom: 12px; z-index: 3; border: 0; background: none; cursor: pointer; font: 700 13px var(--sans); color: var(--mute); }
+.prevp:hover { color: var(--ink); }
 .pgno { position: absolute; left: 18px; bottom: 16px; font: 700 12px var(--sans); color: var(--mute); letter-spacing: .14em; z-index: 3; }
 .fine { position: absolute; left: 0; right: 0; bottom: 0; height: 54px; border-top: 2px solid var(--ink); display: flex; align-items: center; justify-content: center;
   font-size: 11.5px; color: var(--mute); padding: 0 130px 0 80px; text-align: center; }
@@ -90,7 +92,7 @@ a { color: inherit; }
 .deal .sz { font-size: 13.5px; color: var(--mute); margin-top: 4px; max-width: calc(100% - 104px); }
 .deal .burst.long { font-size: 13px; }
 .deal .burst { width: 96px; height: 96px; right: 8px; top: 8px; font-size: 18px; padding: 10px; animation-duration: 22s; }
-.deal .burst span { animation-duration: 22s; }
+.deal .burst, .deal .burst span { animation: none; }
 .deal .burst.ask { background: var(--green); color: #fff; font-size: 14px; }
 .hold { margin-top: auto; align-self: flex-start; border: 0; cursor: pointer; background: var(--ink); color: var(--yellow); font: 400 13px var(--mast);
   padding: 8px 12px; text-decoration: none; clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%); padding-right: 22px; }
@@ -138,6 +140,7 @@ a { color: inherit; }
   .stamp { display: none; }
 }
 @media (max-width: 440px) { .deals { grid-template-columns: 1fr; } .deal { min-height: 150px; } .front .burst { width: 120px; height: 120px; font-size: 14px; right: -6px; top: -6px; } .fine { display: none; } }
+@media (max-width: 860px) { .fine { padding-left: 170px; } }
 @media (prefers-reduced-motion: reduce) { .burst, .burst span { animation: none; } .page.out, .page.in { animation: none; } }
 </style>
 <style>body{margin:0}</style>
@@ -163,13 +166,13 @@ a { color: inherit; }
         <div class="sub">Fresh halal meats · fish &amp; meat by the box · groceries from many countries</div>
       </div>
       <div class="front">
-        <div class="photo main"><img src="img/meatboard.jpg" alt="The Fresh Halal Meats board at Africa Supermarket">
+        <div class="photo main"><img src="img/mural2.jpg" alt="The painted produce and meat mural on the wall at Africa Supermarket">
           <div class="burst red"><span>FRESH HALAL MEATS</span></div></div>
         <div class="side">
           <div class="photo"><img src="img/storefront.jpg" alt="Africa Supermarket storefront on East Livingston Avenue" loading="lazy"></div>
           <div class="rating"><b>4.4 ★</b><small>from 349 Google reviews</small></div>
           <div class="cats"><span>Goat</span><span>Beef</span><span>Lamb</span><span>Fish</span><span>Chicken</span></div>
-          <div class="hint">Turn the page for this week's box deals →</div>
+          <button class="hint" data-go="1" style="border:0;background:none;padding:0;cursor:pointer;text-align:left">Turn the page for this week's box deals →</button><div style="font-size:13px;color:var(--mute)">Use the tabs, swipe, or the corner of the page.</div>
         </div>
       </div>
     </section>
@@ -184,7 +187,7 @@ a { color: inherit; }
       <div class="counter">
         <div><div class="quote">"Fresh lamb, beef, goat available all day everyday!"<small>FROM OUR TIKTOK</small></div>
           <div class="photo" style="height:200px"><img src="img/fish.jpg" alt="Whole fish at the counter" loading="lazy"></div></div>
-        <div class="photo"><img src="img/meat.jpg" alt="Fresh meats in the chiller" loading="lazy"></div>
+        <div class="photo"><img src="img/boxes2.jpg" alt="Boxes stacked high in the store, sold by the box" loading="lazy"></div>
       </div>
       <div class="ads">
         <div class="ad"><b>Ginger drink</b>Sold by the gallon. One regular buys a gallon at least twice a month.</div>
@@ -207,13 +210,14 @@ a { color: inherit; }
           <a class="act" href="mailto:africasupermarket@hotmail.com"><i>✉</i><span>Email us<small>africasupermarket@hotmail.com</small></span></a>
           <a class="act" href="https://www.tiktok.com/@africasupermarket" target="_blank" rel="noopener"><i>♪</i><span>@africasupermarket<small>New deals on TikTok</small></span></a>
         </div>
-        <div class="photo storefront"><img src="img/aisle.jpg" alt="An aisle of African groceries inside the store" loading="lazy"></div>
+        <div class="photo storefront"><img src="img/shelves.jpg" alt="Shelves of African groceries inside the store" loading="lazy"></div>
       </div>
     </section>
 
     <span class="pgno" id="pgno">PAGE 1 / 4</span>
     <div class="fine">Prices from recent @africasupermarket TikTok posts · may change · while stocks last · © Africa Supermarket</div>
     <button class="curl" id="next" aria-label="Next page">next page ↷</button>
+    <button class="prevp" id="prev" aria-label="Previous page">↶ back</button>
   </div>
 </div>
 
@@ -247,6 +251,8 @@ a { color: inherit; }
     a.classList.add('out'); setTimeout(swap, 330);
   }
   tabs.forEach(t => t.addEventListener('click', () => go(+t.dataset.p)));
+  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(+b.dataset.go)));
+  document.getElementById('prev').addEventListener('click', () => go(cur - 1));
   document.getElementById('next').addEventListener('click', () => go(cur + 1));
   addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
   let x0 = null, y0 = null; const sh = document.getElementById('sheet');
